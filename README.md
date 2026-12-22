@@ -86,7 +86,7 @@ runs entirely in **Demo AI mode** out of the box (see below).
 
 ## What's scaffolded, not wired
 
-- `prisma/schema.prisma` models the full data layer (User, Lesson,
+- `server/prisma/schema.prisma` models the full data layer (User, Lesson,
   Vocabulary, Conversation, Achievements, Subscription, etc.) but there's no
   live Postgres connection — the app currently runs on local/demo state, not
   this schema. To go further: set `DATABASE_URL` in `.env.local`, run
@@ -97,16 +97,33 @@ runs entirely in **Demo AI mode** out of the box (see below).
   requirement ("works even without API keys / accounts").
 - Voice runs on the browser's built-in Web Speech API rather than a
   dedicated cloud STT/TTS vendor — genuinely functional, but quality and
-  language coverage depend on the browser/OS voice pack. `lib/speech/` is
+  language coverage depend on the browser/OS voice pack. `client/lib/speech/` is
   the seam where you'd swap in a vendor (e.g. ElevenLabs, Whisper) later.
 
 ## Structure
 
+One Next.js app, deployed to Vercel as a single project. Next.js requires the
+`app/` folder, so it only holds thin route files; the code lives in:
+
 ```
-app/            routes (App Router)
-components/     shared UI, grouped by area (dashboard, ai, lesson, ...)
-lib/ai/         provider abstraction — types.ts, demo-provider.ts, provider.ts
-lib/lessons/    demo lesson/vocabulary/placement-test content
-store/          Zustand stores (user, learning progress)
-prisma/         schema for the real backend (not yet connected)
+app/       routes only — each page.tsx / route.ts re-exports from the folders below
+client/    frontend
+  views/       page screens (home, dashboard, speaking, admin, ...)
+  components/  UI components, grouped by area
+  speaking/    voice teacher engines (OpenAI Realtime/WebRTC, browser fallback)
+  lib/         browser-only helpers: speech (STT/TTS/mic), i18n, auth client
+  store/       Zustand stores (user, learning progress)
+  styles/      globals.css (design tokens)
+server/    backend
+  api/         API handlers (ai, auth, me, realtime)
+  ai/          LLM providers (Anthropic/OpenAI + demo)
+  speaking/    teacher prompt, text teacher, evaluation, rate limits
+  admin/       admin panel access checks + server actions
+  prisma/      database schema + migrations
+  scripts/     vercel-build.mjs
+  auth.ts, db.ts
+bot/       Telegram bot
+  routes/      webhook + daily cron handlers
+  bot.ts, api.ts, openai-audio.ts, daily-word.ts
+shared/    code used by both client and server (types, modes, lessons, utils)
 ```

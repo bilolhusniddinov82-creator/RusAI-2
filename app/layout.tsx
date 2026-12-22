@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
-import "./globals.css";
-import { ThemeSync } from "@/components/theme-sync";
+import { Manrope, Onest } from "next/font/google";
+import "@/client/styles/globals.css";
+import { ThemeSync } from "@/client/components/theme-sync";
 
 // Manrope: friendly but grown-up geometric sans with full Cyrillic — used
 // everywhere, from body text to headings and the numbers on stat cards.
@@ -9,6 +9,13 @@ const sans = Manrope({
   subsets: ["latin", "cyrillic"],
   weight: ["400", "500", "600", "700", "800"],
   variable: "--font-body",
+});
+
+// Onest: a modern grotesk with full Cyrillic, used for headings.
+const display = Onest({
+  subsets: ["latin", "cyrillic"],
+  weight: ["600", "700", "800"],
+  variable: "--font-display",
 });
 
 export const metadata: Metadata = {
@@ -27,7 +34,7 @@ export default function RootLayout({
     // the user actually has saved (light/dark), and on every toggle after.
     <html lang="ru" className="dark">
       <body
-        className={`${sans.variable} font-body bg-slate-950 text-slate-100 antialiased`}
+        className={`${sans.variable} ${display.variable} font-body bg-slate-950 text-slate-100 antialiased`}
       >
         <ThemeSync />
         {children}

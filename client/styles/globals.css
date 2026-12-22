@@ -1,0 +1,234 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light mode: soft lilac-white. Every slate-* utility in the app resolves
+     through these variables (see tailwind.config.ts). */
+  --slate-950: 247 247 251; /* page background */
+  --slate-900: 255 255 255; /* cards */
+  --slate-800: 241 241 248; /* secondary surfaces / hover */
+  --slate-700: 225 226 238; /* borders */
+  --slate-600: 150 152 172;
+  --slate-500: 118 121 143;
+  --slate-400: 90 93 115;   /* muted text */
+  --slate-300: 60 63 84;
+  --slate-200: 38 40 58;
+  --slate-100: 17 18 32;    /* primary text */
+
+  /* Primary (indigo-* utilities): electric iris violet. */
+  --accent-100: 237 233 254;
+  --accent-200: 221 214 254;
+  --accent-300: 98 70 230;
+  --accent-400: 88 60 220;
+  --accent-500: 112 92 255;
+  --accent-600: 94 74 238;
+  --accent-700: 72 52 200;
+  --accent-fg: 255 255 255;
+
+  /* Secondary (violet-* utilities): warm pink — iris→pink gradients. */
+  --accent2-100: 252 231 243;
+  --accent2-200: 251 207 232;
+  --accent2-300: 176 22 90;
+  --accent2-400: 205 32 112;
+  --accent2-500: 240 70 146;
+  --accent2-600: 219 39 119;
+  --accent2-700: 176 22 90;
+
+  --glow: 112 92 255;
+  --card-shadow: 0 1px 2px rgb(17 18 32 / 0.04), 0 12px 32px -20px rgb(60 50 140 / 0.25);
+}
+
+.dark {
+  /* Dark mode: deep ink blue with a violet tint. */
+  --slate-950: 9 10 20;
+  --slate-900: 16 17 31;
+  --slate-800: 26 28 47;
+  --slate-700: 41 44 68;
+  --slate-600: 72 76 104;
+  --slate-500: 114 118 148;
+  --slate-400: 158 162 190;
+  --slate-300: 202 205 224;
+  --slate-200: 228 230 242;
+  --slate-100: 246 247 253;
+
+  --accent-100: 237 233 254;
+  --accent-200: 221 214 254;
+  --accent-300: 196 184 255;
+  --accent-400: 165 148 255;
+  --accent-500: 124 106 255;
+  --accent-600: 104 84 242;
+  --accent-700: 80 60 212;
+
+  --accent2-100: 252 231 243;
+  --accent2-200: 251 207 232;
+  --accent2-300: 249 168 212;
+  --accent2-400: 244 114 182;
+  --accent2-500: 240 70 146;
+  --accent2-600: 219 39 119;
+  --accent2-700: 176 22 90;
+
+  --card-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 16px 40px -24px rgb(0 0 0 / 0.7);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  --font-mono: var(--font-body);
+  font-family: var(--font-body);
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  /* A faint colour wash at the top of every page. */
+  background-image:
+    radial-gradient(60rem 30rem at 15% -10%, rgb(var(--accent-500) / 0.10), transparent 70%),
+    radial-gradient(50rem 28rem at 95% -5%, rgb(var(--accent2-500) / 0.07), transparent 70%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Headings use the display face (Onest): tighter and more editorial. */
+h1, h2, h3, .font-display {
+  font-family: var(--font-display), var(--font-body), sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+h1 { font-weight: 800; }
+
+/* Numbers (XP, streaks, scores) use the same rounded font, but aligned. */
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: rgb(var(--accent-500) / 0.35);
+}
+
+:focus-visible {
+  outline: 3px solid rgb(var(--accent-500) / 0.7);
+  outline-offset: 2px;
+  border-radius: 1rem;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--slate-700)) transparent;
+}
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: rgb(var(--slate-700)); border-radius: 999px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+@layer components {
+  /* Surfaces: big radius, hairline border, soft depth. */
+  .card {
+    @apply rounded-3xl border border-slate-700/70 bg-slate-900;
+    box-shadow: var(--card-shadow);
+  }
+  .card-hover {
+    @apply transition-all duration-200 hover:-translate-y-1 hover:border-indigo-500/40;
+  }
+  .card-hover:hover {
+    box-shadow: var(--card-shadow), 0 18px 40px -22px rgb(var(--accent-500) / 0.55);
+  }
+  .glass {
+    @apply border border-slate-700/60 bg-slate-900/70 backdrop-blur-xl;
+  }
+
+  /* Primary action: iris→pink gradient with a soft glow. */
+  .btn-primary {
+    @apply text-accent-fg font-bold transition-all duration-150
+      hover:-translate-y-px hover:brightness-110 active:translate-y-0 active:brightness-95
+      disabled:opacity-40 disabled:pointer-events-none;
+    background-image: linear-gradient(135deg, rgb(var(--accent-500)), rgb(var(--accent-600)) 45%, rgb(var(--accent2-500)));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 10px 24px -10px rgb(var(--accent-500) / 0.8);
+  }
+  .btn-primary:active {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 4px 10px -6px rgb(var(--accent-500) / 0.8);
+  }
+  .btn-ghost {
+    @apply border border-slate-700 bg-slate-900/60 text-slate-200 font-semibold
+      transition-all duration-150 hover:bg-slate-800 hover:border-slate-600 active:translate-y-px;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+  }
+
+  /* Answer / option tiles. */
+  .option {
+    @apply rounded-2xl border-2 border-slate-700 bg-slate-900 font-semibold transition-all duration-150
+      hover:border-slate-600 hover:bg-slate-800 active:translate-y-px
+      disabled:hover:bg-slate-900 disabled:hover:border-slate-700 disabled:cursor-default;
+  }
+  .option-selected {
+    @apply border-indigo-500 bg-indigo-500/10 text-indigo-300;
+    box-shadow: 0 0 0 4px rgb(var(--accent-500) / 0.15);
+  }
+  .option-correct {
+    @apply border-emerald-500 bg-emerald-500/10 text-emerald-300;
+    box-shadow: 0 0 0 4px rgb(16 185 129 / 0.15);
+  }
+  .option-wrong {
+    @apply border-rose-500 bg-rose-500/10 text-rose-300;
+    box-shadow: 0 0 0 4px rgb(244 63 94 / 0.15);
+  }
+
+  .input {
+    @apply w-full rounded-2xl border border-slate-700 bg-slate-800/50 px-4 py-3 font-semibold outline-none transition
+      placeholder:text-slate-500 focus:border-indigo-500 focus:bg-slate-900;
+  }
+  .input:focus {
+    box-shadow: 0 0 0 4px rgb(var(--accent-500) / 0.15);
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-indigo-400 via-indigo-500 to-violet-500 bg-clip-text text-transparent;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-slate-400;
+  }
+
+  .bg-grid {
+    background-image: radial-gradient(rgb(var(--slate-700)) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 70%);
+  }
+
+  .animate-in {
+    animation: pop-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+  .animate-wiggle {
+    animation: wiggle 2.5s ease-in-out infinite;
+  }
+  .marquee {
+    animation: marquee 40s linear infinite;
+  }
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
